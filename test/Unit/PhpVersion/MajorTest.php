@@ -15,15 +15,16 @@ namespace Ergebnis\Rector\Config\Test\Unit\PhpVersion;
 
 use Ergebnis\DataProvider;
 use Ergebnis\Rector\Config;
+use Ergebnis\Rector\Config\PhpVersion;
 use PHPUnit\Framework;
 
 /**
  * @no-named-arguments
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\Ergebnis\Rector\Config\PhpVersion\Major::class)]
+#[Framework\Attributes\CoversClass(PhpVersion\Major::class)]
 final class MajorTest extends Framework\TestCase
 {
-    #[\PHPUnit\Framework\Attributes\DataProviderExternal(\Ergebnis\DataProvider\IntProvider::class, 'lessThanZero')]
+    #[Framework\Attributes\DataProviderExternal(\Ergebnis\DataProvider\IntProvider::class, 'lessThanZero')]
     public function testFromIntRejectsInvalidValue(int $value): void
     {
         $this->expectException(\InvalidArgumentException::class);
@@ -32,14 +33,14 @@ final class MajorTest extends Framework\TestCase
             $value,
         ));
 
-        Config\PhpVersion\Major::fromInt($value);
+        PhpVersion\Major::fromInt($value);
     }
 
-    #[\PHPUnit\Framework\Attributes\DataProviderExternal(\Ergebnis\DataProvider\IntProvider::class, 'greaterThanZero')]
-    #[\PHPUnit\Framework\Attributes\DataProviderExternal(\Ergebnis\DataProvider\IntProvider::class, 'zero')]
+    #[Framework\Attributes\DataProviderExternal(\Ergebnis\DataProvider\IntProvider::class, 'greaterThanZero')]
+    #[Framework\Attributes\DataProviderExternal(\Ergebnis\DataProvider\IntProvider::class, 'zero')]
     public function testFromIntReturnsMajor(int $value): void
     {
-        $major = Config\PhpVersion\Major::fromInt($value);
+        $major = PhpVersion\Major::fromInt($value);
 
         self::assertSame($value, $major->toInt());
     }

@@ -183,6 +183,6 @@ final class RulesInScope
 
         $docComment = $reflectionClass->getDocComment();
 
-        return !\is_string($docComment) || false === \mb_strpos($docComment, '@deprecated');
+        return !\is_string($docComment) || !str_contains($docComment, '@deprecated');
     }
 }

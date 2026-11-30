@@ -14,6 +14,10 @@ declare(strict_types=1);
 namespace Ergebnis\Rector\Config\Test\Unit\RuleSet;
 
 use Ergebnis\Rector\Config;
+use Ergebnis\Rector\Config\Rules;
+use Ergebnis\Rector\Config\PhpVersion;
+use Ergebnis\Rector\Config\RuleSet;
+use Ergebnis\Rector\Config\Test;
 use PHPUnit\Framework;
 
 abstract class AbstractRuleSetTestCase extends Framework\TestCase
@@ -53,7 +57,7 @@ abstract class AbstractRuleSetTestCase extends Framework\TestCase
     final public function testRuleSetListsAllRulesInScope(): void
     {
         $rulesThatAreNotListed = \array_values(\array_diff(
-            Config\Test\Util\RulesInScope::all(),
+            Test\Util\RulesInScope::all(),
             \array_keys(static::createRuleSet()->rules()->toArray()),
         ));
 
@@ -68,7 +72,7 @@ abstract class AbstractRuleSetTestCase extends Framework\TestCase
     {
         $rulesThatAreNotInScope = \array_values(\array_diff(
             \array_keys(static::createRuleSet()->rules()->toArray()),
-            Config\Test\Util\RulesInScope::all(),
+            Test\Util\RulesInScope::all(),
         ));
 
         self::assertSame([], $rulesThatAreNotInScope, \sprintf(
@@ -87,7 +91,7 @@ abstract class AbstractRuleSetTestCase extends Framework\TestCase
                 continue;
             }
 
-            if (Config\Test\Util\RulesInScope::isConfigurable($rule) === \is_array($configuration)) {
+            if (Test\Util\RulesInScope::isConfigurable($rule) === \is_array($configuration)) {
                 continue;
             }
 
@@ -114,11 +118,11 @@ abstract class AbstractRuleSetTestCase extends Framework\TestCase
                 continue;
             }
 
-            if (!Config\Test\Util\RulesInScope::hasMinimumPhpVersion($rule)) {
+            if (!Test\Util\RulesInScope::hasMinimumPhpVersion($rule)) {
                 continue;
             }
 
-            if (Config\Test\Util\RulesInScope::minimumPhpVersion($rule) <= $phpVersion) {
+            if (Test\Util\RulesInScope::minimumPhpVersion($rule) <= $phpVersion) {
                 continue;
             }
 
@@ -145,11 +149,11 @@ abstract class AbstractRuleSetTestCase extends Framework\TestCase
                 continue;
             }
 
-            if (!Config\Test\Util\RulesInScope::hasMinimumPhpUnitVersion($rule)) {
+            if (!Test\Util\RulesInScope::hasMinimumPhpUnitVersion($rule)) {
                 continue;
             }
 
-            if (\version_compare(Config\Test\Util\RulesInScope::minimumPhpUnitVersion($rule), $phpUnitVersion, '<=')) {
+            if (\version_compare(Test\Util\RulesInScope::minimumPhpUnitVersion($rule), $phpUnitVersion, '<=')) {
                 continue;
             }
 
@@ -178,9 +182,9 @@ abstract class AbstractRuleSetTestCase extends Framework\TestCase
         ));
     }
 
-    abstract protected static function createRuleSet(): Config\RuleSet;
+    abstract protected static function createRuleSet(): RuleSet;
 
-    abstract protected function expectedPhpVersion(): Config\PhpVersion;
+    abstract protected function expectedPhpVersion(): PhpVersion;
 
-    abstract protected function expectedRules(): Config\Rules;
+    abstract protected function expectedRules(): Rules;
 }

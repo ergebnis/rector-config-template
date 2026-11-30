@@ -14,15 +14,18 @@ declare(strict_types=1);
 namespace Ergebnis\Rector\Config\Test\Unit;
 
 use Ergebnis\Rector\Config;
+use Ergebnis\Rector\Config\Rules;
 use Rector;
+use Rector\Visibility;
+use Rector\TypeDeclaration;
 use PHPUnit\Framework;
 
-#[\PHPUnit\Framework\Attributes\CoversClass(\Ergebnis\Rector\Config\Rules::class)]
+#[Framework\Attributes\CoversClass(Rules::class)]
 final class RulesTest extends Framework\TestCase
 {
     public function testEmptyReturnsRules(): void
     {
-        $rules = Config\Rules::empty();
+        $rules = Rules::empty();
 
         self::assertSame([], $rules->toArray());
     }
@@ -30,14 +33,14 @@ final class RulesTest extends Framework\TestCase
     public function testFromArrayReturnsRules(): void
     {
         $value = [
-            Rector\TypeDeclaration\Rector\Property\TypedPropertyFromAssignsRector::class => [
+            TypeDeclaration\Rector\Property\TypedPropertyFromAssignsRector::class => [
                 'inline_public' => false,
             ],
-            Rector\TypeDeclaration\Rector\Property\TypedPropertyFromStrictConstructorRector::class => false,
-            Rector\Visibility\Rector\ClassMethod\ExplicitPublicClassMethodRector::class => true,
+            TypeDeclaration\Rector\Property\TypedPropertyFromStrictConstructorRector::class => false,
+            Visibility\Rector\ClassMethod\ExplicitPublicClassMethodRector::class => true,
         ];
 
-        $rules = Config\Rules::fromArray($value);
+        $rules = Rules::fromArray($value);
 
         self::assertSame($value, $rules->toArray());
     }

@@ -14,30 +14,37 @@ declare(strict_types=1);
 namespace Ergebnis\Rector\Config\Test\Unit;
 
 use Ergebnis\Rector\Config;
+use Ergebnis\Rector\Config\Test;
+use Ergebnis\Rector\Config\Rules;
+use Ergebnis\Rector\Config\PhpVersion;
+use Ergebnis\Rector\Config\Exception;
+use Ergebnis\Rector\Config\RuleSet;
 use Rector;
+use Rector\Visibility;
+use Rector\TypeDeclaration;
 use PHPUnit\Framework;
 
-#[\PHPUnit\Framework\Attributes\CoversClass(\Ergebnis\Rector\Config\RuleSet::class)]
-#[\PHPUnit\Framework\Attributes\UsesClass(\Ergebnis\Rector\Config\Exception\InvalidRuleConfiguration::class)]
-#[\PHPUnit\Framework\Attributes\UsesClass(\Ergebnis\Rector\Config\PhpVersion::class)]
-#[\PHPUnit\Framework\Attributes\UsesClass(\Ergebnis\Rector\Config\PhpVersion\Major::class)]
-#[\PHPUnit\Framework\Attributes\UsesClass(\Ergebnis\Rector\Config\PhpVersion\Minor::class)]
-#[\PHPUnit\Framework\Attributes\UsesClass(\Ergebnis\Rector\Config\PhpVersion\Patch::class)]
-#[\PHPUnit\Framework\Attributes\UsesClass(\Ergebnis\Rector\Config\Rules::class)]
+#[Framework\Attributes\CoversClass(RuleSet::class)]
+#[Framework\Attributes\UsesClass(Exception\InvalidRuleConfiguration::class)]
+#[Framework\Attributes\UsesClass(PhpVersion::class)]
+#[Framework\Attributes\UsesClass(PhpVersion\Major::class)]
+#[Framework\Attributes\UsesClass(PhpVersion\Minor::class)]
+#[Framework\Attributes\UsesClass(PhpVersion\Patch::class)]
+#[Framework\Attributes\UsesClass(Rules::class)]
 final class RuleSetTest extends Framework\TestCase
 {
-    use Config\Test\Util\Helper;
+    use Test\Util\Helper;
 
     public function testCreateReturnsRuleSet(): void
     {
         $phpVersion = self::phpVersion();
 
-        $rules = Config\Rules::fromArray([
-            Rector\TypeDeclaration\Rector\Property\TypedPropertyFromStrictConstructorRector::class => false,
-            Rector\Visibility\Rector\ClassMethod\ExplicitPublicClassMethodRector::class => true,
+        $rules = Rules::fromArray([
+            TypeDeclaration\Rector\Property\TypedPropertyFromStrictConstructorRector::class => false,
+            Visibility\Rector\ClassMethod\ExplicitPublicClassMethodRector::class => true,
         ]);
 
-        $ruleSet = Config\RuleSet::create(
+        $ruleSet = RuleSet::create(
             $phpVersion,
             $rules,
         );
@@ -48,65 +55,65 @@ final class RuleSetTest extends Framework\TestCase
 
     public function testWithRulesThrowsInvalidRuleConfigurationWhenClassIsNotRectorRule(): void
     {
-        $ruleSet = Config\RuleSet::create(
+        $ruleSet = RuleSet::create(
             self::phpVersion(),
-            Config\Rules::fromArray([
-                Rector\Visibility\Rector\ClassMethod\ExplicitPublicClassMethodRector::class => true,
+            Rules::fromArray([
+                Visibility\Rector\ClassMethod\ExplicitPublicClassMethodRector::class => true,
             ]),
         );
 
-        $this->expectException(Config\Exception\InvalidRuleConfiguration::class);
+        $this->expectException(Exception\InvalidRuleConfiguration::class);
 
-        $ruleSet->withRules(Config\Rules::fromArray([
+        $ruleSet->withRules(Rules::fromArray([
             self::class => true,
         ]));
     }
 
     public function testWithRulesThrowsInvalidRuleConfigurationWhenConfigurationIsNotBoolOrArray(): void
     {
-        $ruleSet = Config\RuleSet::create(
+        $ruleSet = RuleSet::create(
             self::phpVersion(),
-            Config\Rules::fromArray([
-                Rector\Visibility\Rector\ClassMethod\ExplicitPublicClassMethodRector::class => true,
+            Rules::fromArray([
+                Visibility\Rector\ClassMethod\ExplicitPublicClassMethodRector::class => true,
             ]),
         );
 
-        $this->expectException(Config\Exception\InvalidRuleConfiguration::class);
+        $this->expectException(Exception\InvalidRuleConfiguration::class);
 
-        $ruleSet->withRules(Config\Rules::fromArray([
-            Rector\Visibility\Rector\ClassMethod\ExplicitPublicClassMethodRector::class => 'yes',
+        $ruleSet->withRules(Rules::fromArray([
+            Visibility\Rector\ClassMethod\ExplicitPublicClassMethodRector::class => 'yes',
         ]));
     }
 
     public function testWithRulesThrowsInvalidRuleConfigurationWhenConfigurationIsTrueForRuleThatIsConfigurable(): void
     {
-        $ruleSet = Config\RuleSet::create(
+        $ruleSet = RuleSet::create(
             self::phpVersion(),
-            Config\Rules::fromArray([
-                Rector\TypeDeclaration\Rector\Property\TypedPropertyFromAssignsRector::class => false,
+            Rules::fromArray([
+                TypeDeclaration\Rector\Property\TypedPropertyFromAssignsRector::class => false,
             ]),
         );
 
-        $this->expectException(Config\Exception\InvalidRuleConfiguration::class);
+        $this->expectException(Exception\InvalidRuleConfiguration::class);
 
-        $ruleSet->withRules(Config\Rules::fromArray([
-            Rector\TypeDeclaration\Rector\Property\TypedPropertyFromAssignsRector::class => true,
+        $ruleSet->withRules(Rules::fromArray([
+            TypeDeclaration\Rector\Property\TypedPropertyFromAssignsRector::class => true,
         ]));
     }
 
     public function testWithRulesThrowsInvalidRuleConfigurationWhenConfigurationIsArrayForRuleThatIsNotConfigurable(): void
     {
-        $ruleSet = Config\RuleSet::create(
+        $ruleSet = RuleSet::create(
             self::phpVersion(),
-            Config\Rules::fromArray([
-                Rector\Visibility\Rector\ClassMethod\ExplicitPublicClassMethodRector::class => false,
+            Rules::fromArray([
+                Visibility\Rector\ClassMethod\ExplicitPublicClassMethodRector::class => false,
             ]),
         );
 
-        $this->expectException(Config\Exception\InvalidRuleConfiguration::class);
+        $this->expectException(Exception\InvalidRuleConfiguration::class);
 
-        $ruleSet->withRules(Config\Rules::fromArray([
-            Rector\Visibility\Rector\ClassMethod\ExplicitPublicClassMethodRector::class => [
+        $ruleSet->withRules(Rules::fromArray([
+            Visibility\Rector\ClassMethod\ExplicitPublicClassMethodRector::class => [
                 'foo' => 'bar',
             ],
         ]));
@@ -114,20 +121,20 @@ final class RuleSetTest extends Framework\TestCase
 
     public function testWithRulesReturnsRuleSetWithAddedRulesWhenRulesAreNotListed(): void
     {
-        $rules = Config\Rules::fromArray([
-            Rector\TypeDeclaration\Rector\Property\TypedPropertyFromAssignsRector::class => [
+        $rules = Rules::fromArray([
+            TypeDeclaration\Rector\Property\TypedPropertyFromAssignsRector::class => [
                 'inline_public' => true,
             ],
         ]);
 
-        $ruleSet = Config\RuleSet::create(
+        $ruleSet = RuleSet::create(
             self::phpVersion(),
             $rules,
         );
 
-        $mutated = $ruleSet->withRules(Config\Rules::fromArray([
-            Rector\TypeDeclaration\Rector\Property\TypedPropertyFromStrictConstructorRector::class => true,
-            Rector\Visibility\Rector\ClassMethod\ExplicitPublicClassMethodRector::class => false,
+        $mutated = $ruleSet->withRules(Rules::fromArray([
+            TypeDeclaration\Rector\Property\TypedPropertyFromStrictConstructorRector::class => true,
+            Visibility\Rector\ClassMethod\ExplicitPublicClassMethodRector::class => false,
         ]));
 
         self::assertNotSame($ruleSet, $mutated);
@@ -135,11 +142,11 @@ final class RuleSetTest extends Framework\TestCase
         self::assertSame($ruleSet->phpVersion(), $mutated->phpVersion());
 
         $expected = [
-            Rector\TypeDeclaration\Rector\Property\TypedPropertyFromAssignsRector::class => [
+            TypeDeclaration\Rector\Property\TypedPropertyFromAssignsRector::class => [
                 'inline_public' => true,
             ],
-            Rector\TypeDeclaration\Rector\Property\TypedPropertyFromStrictConstructorRector::class => true,
-            Rector\Visibility\Rector\ClassMethod\ExplicitPublicClassMethodRector::class => false,
+            TypeDeclaration\Rector\Property\TypedPropertyFromStrictConstructorRector::class => true,
+            Visibility\Rector\ClassMethod\ExplicitPublicClassMethodRector::class => false,
         ];
 
         self::assertSame($expected, $mutated->rules()->toArray());
@@ -147,25 +154,25 @@ final class RuleSetTest extends Framework\TestCase
 
     public function testWithRulesReturnsRuleSetWithReplacedRulesWhenRulesAreListed(): void
     {
-        $rules = Config\Rules::fromArray([
-            Rector\TypeDeclaration\Rector\Property\TypedPropertyFromAssignsRector::class => [
+        $rules = Rules::fromArray([
+            TypeDeclaration\Rector\Property\TypedPropertyFromAssignsRector::class => [
                 'inline_public' => false,
             ],
-            Rector\TypeDeclaration\Rector\Property\TypedPropertyFromStrictConstructorRector::class => true,
-            Rector\Visibility\Rector\ClassMethod\ExplicitPublicClassMethodRector::class => false,
+            TypeDeclaration\Rector\Property\TypedPropertyFromStrictConstructorRector::class => true,
+            Visibility\Rector\ClassMethod\ExplicitPublicClassMethodRector::class => false,
         ]);
 
-        $ruleSet = Config\RuleSet::create(
+        $ruleSet = RuleSet::create(
             self::phpVersion(),
             $rules,
         );
 
-        $mutated = $ruleSet->withRules(Config\Rules::fromArray([
-            Rector\TypeDeclaration\Rector\Property\TypedPropertyFromAssignsRector::class => [
+        $mutated = $ruleSet->withRules(Rules::fromArray([
+            TypeDeclaration\Rector\Property\TypedPropertyFromAssignsRector::class => [
                 'inline_public' => true,
             ],
-            Rector\TypeDeclaration\Rector\Property\TypedPropertyFromStrictConstructorRector::class => false,
-            Rector\Visibility\Rector\ClassMethod\ExplicitPublicClassMethodRector::class => true,
+            TypeDeclaration\Rector\Property\TypedPropertyFromStrictConstructorRector::class => false,
+            Visibility\Rector\ClassMethod\ExplicitPublicClassMethodRector::class => true,
         ]));
 
         self::assertNotSame($ruleSet, $mutated);
@@ -173,24 +180,24 @@ final class RuleSetTest extends Framework\TestCase
         self::assertSame($ruleSet->phpVersion(), $mutated->phpVersion());
 
         $expected = [
-            Rector\TypeDeclaration\Rector\Property\TypedPropertyFromAssignsRector::class => [
+            TypeDeclaration\Rector\Property\TypedPropertyFromAssignsRector::class => [
                 'inline_public' => true,
             ],
-            Rector\TypeDeclaration\Rector\Property\TypedPropertyFromStrictConstructorRector::class => false,
-            Rector\Visibility\Rector\ClassMethod\ExplicitPublicClassMethodRector::class => true,
+            TypeDeclaration\Rector\Property\TypedPropertyFromStrictConstructorRector::class => false,
+            Visibility\Rector\ClassMethod\ExplicitPublicClassMethodRector::class => true,
         ];
 
         self::assertSame($expected, $mutated->rules()->toArray());
     }
 
-    private static function phpVersion(): Config\PhpVersion
+    private static function phpVersion(): PhpVersion
     {
         $faker = self::faker();
 
-        return Config\PhpVersion::create(
-            Config\PhpVersion\Major::fromInt($faker->numberBetween(5, 8)),
-            Config\PhpVersion\Minor::fromInt($faker->numberBetween(0, 4)),
-            Config\PhpVersion\Patch::fromInt($faker->numberBetween(0, 99)),
+        return PhpVersion::create(
+            PhpVersion\Major::fromInt($faker->numberBetween(5, 8)),
+            PhpVersion\Minor::fromInt($faker->numberBetween(0, 4)),
+            PhpVersion\Patch::fromInt($faker->numberBetween(0, 99)),
         );
     }
 }

@@ -15,17 +15,19 @@ namespace Ergebnis\Rector\Config\Test\Unit\PhpVersion;
 
 use Ergebnis\DataProvider;
 use Ergebnis\Rector\Config;
+use Ergebnis\Rector\Config\Test;
+use Ergebnis\Rector\Config\PhpVersion;
 use PHPUnit\Framework;
 
 /**
  * @no-named-arguments
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\Ergebnis\Rector\Config\PhpVersion\Patch::class)]
+#[Framework\Attributes\CoversClass(PhpVersion\Patch::class)]
 final class PatchTest extends Framework\TestCase
 {
-    use Config\Test\Util\Helper;
+    use Test\Util\Helper;
 
-    #[\PHPUnit\Framework\Attributes\DataProviderExternal(\Ergebnis\DataProvider\IntProvider::class, 'lessThanZero')]
+    #[Framework\Attributes\DataProviderExternal(\Ergebnis\DataProvider\IntProvider::class, 'lessThanZero')]
     public function testFromIntRejectsValueLessThanZero(int $value): void
     {
         $this->expectException(\InvalidArgumentException::class);
@@ -34,10 +36,10 @@ final class PatchTest extends Framework\TestCase
             $value,
         ));
 
-        Config\PhpVersion\Patch::fromInt($value);
+        PhpVersion\Patch::fromInt($value);
     }
 
-    #[\PHPUnit\Framework\Attributes\DataProvider('provideValueGreaterThanNinetyNine')]
+    #[Framework\Attributes\DataProvider('provideValueGreaterThanNinetyNine')]
     public function testFromIntRejectsValueGreaterThanNinetyNine(int $value): void
     {
         $this->expectException(\InvalidArgumentException::class);
@@ -46,7 +48,7 @@ final class PatchTest extends Framework\TestCase
             $value,
         ));
 
-        Config\PhpVersion\Patch::fromInt($value);
+        PhpVersion\Patch::fromInt($value);
     }
 
     /**
@@ -66,10 +68,10 @@ final class PatchTest extends Framework\TestCase
         }
     }
 
-    #[\PHPUnit\Framework\Attributes\DataProvider('provideValidValue')]
+    #[Framework\Attributes\DataProvider('provideValidValue')]
     public function testFromIntReturnsPatch(int $value): void
     {
-        $patch = Config\PhpVersion\Patch::fromInt($value);
+        $patch = PhpVersion\Patch::fromInt($value);
 
         self::assertSame($value, $patch->toInt());
     }

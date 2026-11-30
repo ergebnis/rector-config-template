@@ -20,15 +20,8 @@ use Rector\Contract;
  */
 final class RuleSet
 {
-    private PhpVersion $phpVersion;
-    private Rules $rules;
-
-    private function __construct(
-        PhpVersion $phpVersion,
-        Rules $rules
-    ) {
-        $this->phpVersion = $phpVersion;
-        $this->rules = $rules;
+    private function __construct(private readonly PhpVersion $phpVersion, private readonly Rules $rules)
+    {
     }
 
     public static function create(

@@ -18,11 +18,8 @@ namespace Ergebnis\Rector\Config\PhpVersion;
  */
 final class Major
 {
-    private int $value;
-
-    private function __construct(int $value)
+    private function __construct(private readonly int $value)
     {
-        $this->value = $value;
     }
 
     /**

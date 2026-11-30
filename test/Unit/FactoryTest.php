@@ -14,17 +14,24 @@ declare(strict_types=1);
 namespace Ergebnis\Rector\Config\Test\Unit;
 
 use Ergebnis\Rector\Config;
+use Ergebnis\Rector\Config\RuleSet;
+use Ergebnis\Rector\Config\Rules;
+use Ergebnis\Rector\Config\PhpVersion;
+use Ergebnis\Rector\Config\Factory;
 use Rector;
+use Rector\Visibility;
+use Rector\TypeDeclaration;
 use PHPUnit\Framework;
+use Rector\Config;
 use Rector\Configuration;
 
-#[\PHPUnit\Framework\Attributes\CoversClass(\Ergebnis\Rector\Config\Factory::class)]
-#[\PHPUnit\Framework\Attributes\UsesClass(\Ergebnis\Rector\Config\PhpVersion::class)]
-#[\PHPUnit\Framework\Attributes\UsesClass(\Ergebnis\Rector\Config\PhpVersion\Major::class)]
-#[\PHPUnit\Framework\Attributes\UsesClass(\Ergebnis\Rector\Config\PhpVersion\Minor::class)]
-#[\PHPUnit\Framework\Attributes\UsesClass(\Ergebnis\Rector\Config\PhpVersion\Patch::class)]
-#[\PHPUnit\Framework\Attributes\UsesClass(\Ergebnis\Rector\Config\Rules::class)]
-#[\PHPUnit\Framework\Attributes\UsesClass(\Ergebnis\Rector\Config\RuleSet::class)]
+#[Framework\Attributes\CoversClass(Factory::class)]
+#[Framework\Attributes\UsesClass(PhpVersion::class)]
+#[Framework\Attributes\UsesClass(PhpVersion\Major::class)]
+#[Framework\Attributes\UsesClass(PhpVersion\Minor::class)]
+#[Framework\Attributes\UsesClass(PhpVersion\Patch::class)]
+#[Framework\Attributes\UsesClass(Rules::class)]
+#[Framework\Attributes\UsesClass(RuleSet::class)]
 final class FactoryTest extends Framework\TestCase
 {
     protected function setUp(): void
@@ -35,57 +42,57 @@ final class FactoryTest extends Framework\TestCase
 
     public function testFromRuleSetThrowsRuntimeExceptionWhenCurrentPhpVersionIsLessThanTargetPhpVersion(): void
     {
-        $phpVersion = Config\PhpVersion::create(
-            Config\PhpVersion\Major::fromInt(\PHP_MAJOR_VERSION + 1),
-            Config\PhpVersion\Minor::fromInt(0),
-            Config\PhpVersion\Patch::fromInt(0),
+        $phpVersion = PhpVersion::create(
+            PhpVersion\Major::fromInt(\PHP_MAJOR_VERSION + 1),
+            PhpVersion\Minor::fromInt(0),
+            PhpVersion\Patch::fromInt(0),
         );
 
-        $ruleSet = Config\RuleSet::create(
+        $ruleSet = RuleSet::create(
             $phpVersion,
-            Config\Rules::empty(),
+            Rules::empty(),
         );
 
         $this->expectException(\RuntimeException::class);
         $this->expectExceptionMessage(\sprintf(
             'Current PHP version "%s" is less than targeted PHP version "%s".',
-            Config\PhpVersion::current()->toString(),
+            PhpVersion::current()->toString(),
             $phpVersion->toString(),
         ));
 
-        Config\Factory::fromRuleSet($ruleSet);
+        Factory::fromRuleSet($ruleSet);
     }
 
     public function testFromRuleSetReturnsRectorConfigBuilderWhenCurrentPhpVersionIsEqualToOrGreaterThanTargetPhpVersion(): void
     {
-        $phpVersion = Config\PhpVersion::current();
+        $phpVersion = PhpVersion::current();
 
         $configuration = [
             'inline_public' => true,
         ];
 
-        $ruleSet = Config\RuleSet::create(
+        $ruleSet = RuleSet::create(
             $phpVersion,
-            Config\Rules::fromArray([
-                Rector\TypeDeclaration\Rector\Property\TypedPropertyFromAssignsRector::class => $configuration,
-                Rector\TypeDeclaration\Rector\Property\TypedPropertyFromStrictConstructorRector::class => false,
-                Rector\Visibility\Rector\ClassMethod\ExplicitPublicClassMethodRector::class => true,
+            Rules::fromArray([
+                TypeDeclaration\Rector\Property\TypedPropertyFromAssignsRector::class => $configuration,
+                TypeDeclaration\Rector\Property\TypedPropertyFromStrictConstructorRector::class => false,
+                Visibility\Rector\ClassMethod\ExplicitPublicClassMethodRector::class => true,
             ]),
         );
 
-        $rectorConfigBuilder = Config\Factory::fromRuleSet($ruleSet);
+        $rectorConfigBuilder = Factory::fromRuleSet($ruleSet);
 
-        $rectorConfigBuilder(new \Rector\Config\RectorConfig());
+        $rectorConfigBuilder(new Config\RectorConfig());
 
         $expectedRegisteredRules = [
-            Rector\Visibility\Rector\ClassMethod\ExplicitPublicClassMethodRector::class,
-            Rector\TypeDeclaration\Rector\Property\TypedPropertyFromAssignsRector::class,
+            Visibility\Rector\ClassMethod\ExplicitPublicClassMethodRector::class,
+            TypeDeclaration\Rector\Property\TypedPropertyFromAssignsRector::class,
         ];
 
         self::assertEqualsCanonicalizing($expectedRegisteredRules, Configuration\Parameter\SimpleParameterProvider::provideArrayParameter(Configuration\Option::REGISTERED_RECTOR_RULES));
 
         $expectedRuleConfigurations = [
-            Rector\TypeDeclaration\Rector\Property\TypedPropertyFromAssignsRector::class => $configuration,
+            TypeDeclaration\Rector\Property\TypedPropertyFromAssignsRector::class => $configuration,
         ];
 
         self::assertSame($expectedRuleConfigurations, Configuration\Parameter\SimpleParameterProvider::provideArrayParameter(Configuration\Option::RULE_CONFIGURATIONS));
@@ -94,19 +101,19 @@ final class FactoryTest extends Framework\TestCase
 
     public function testFromRuleSetReturnsRectorConfigBuilderWhenRuleSetEnablesOnlyRulesWithoutConfiguration(): void
     {
-        $ruleSet = Config\RuleSet::create(
-            Config\PhpVersion::current(),
-            Config\Rules::fromArray([
-                Rector\Visibility\Rector\ClassMethod\ExplicitPublicClassMethodRector::class => true,
+        $ruleSet = RuleSet::create(
+            PhpVersion::current(),
+            Rules::fromArray([
+                Visibility\Rector\ClassMethod\ExplicitPublicClassMethodRector::class => true,
             ]),
         );
 
-        $rectorConfigBuilder = Config\Factory::fromRuleSet($ruleSet);
+        $rectorConfigBuilder = Factory::fromRuleSet($ruleSet);
 
-        $rectorConfigBuilder(new \Rector\Config\RectorConfig());
+        $rectorConfigBuilder(new Config\RectorConfig());
 
         $expectedRegisteredRules = [
-            Rector\Visibility\Rector\ClassMethod\ExplicitPublicClassMethodRector::class,
+            Visibility\Rector\ClassMethod\ExplicitPublicClassMethodRector::class,
         ];
 
         self::assertSame($expectedRegisteredRules, Configuration\Parameter\SimpleParameterProvider::provideArrayParameter(Configuration\Option::REGISTERED_RECTOR_RULES));
@@ -119,25 +126,25 @@ final class FactoryTest extends Framework\TestCase
             'inline_public' => false,
         ];
 
-        $ruleSet = Config\RuleSet::create(
-            Config\PhpVersion::current(),
-            Config\Rules::fromArray([
-                Rector\TypeDeclaration\Rector\Property\TypedPropertyFromAssignsRector::class => $configuration,
+        $ruleSet = RuleSet::create(
+            PhpVersion::current(),
+            Rules::fromArray([
+                TypeDeclaration\Rector\Property\TypedPropertyFromAssignsRector::class => $configuration,
             ]),
         );
 
-        $rectorConfigBuilder = Config\Factory::fromRuleSet($ruleSet);
+        $rectorConfigBuilder = Factory::fromRuleSet($ruleSet);
 
-        $rectorConfigBuilder(new \Rector\Config\RectorConfig());
+        $rectorConfigBuilder(new Config\RectorConfig());
 
         $expectedRegisteredRules = [
-            Rector\TypeDeclaration\Rector\Property\TypedPropertyFromAssignsRector::class,
+            TypeDeclaration\Rector\Property\TypedPropertyFromAssignsRector::class,
         ];
 
         self::assertSame($expectedRegisteredRules, Configuration\Parameter\SimpleParameterProvider::provideArrayParameter(Configuration\Option::REGISTERED_RECTOR_RULES));
 
         $expectedRuleConfigurations = [
-            Rector\TypeDeclaration\Rector\Property\TypedPropertyFromAssignsRector::class => $configuration,
+            TypeDeclaration\Rector\Property\TypedPropertyFromAssignsRector::class => $configuration,
         ];
 
         self::assertSame($expectedRuleConfigurations, Configuration\Parameter\SimpleParameterProvider::provideArrayParameter(Configuration\Option::RULE_CONFIGURATIONS));

@@ -21,16 +21,10 @@ use Rector\Contract;
 final class Rules
 {
     /**
-     * @var array<class-string<Contract\Rector\RectorInterface>, array<array-key, mixed>|bool>
-     */
-    private array $value;
-
-    /**
      * @param array<class-string<Contract\Rector\RectorInterface>, array<array-key, mixed>|bool> $value
      */
-    private function __construct(array $value)
+    private function __construct(private readonly array $value)
     {
-        $this->value = $value;
     }
 
     public static function empty(): self

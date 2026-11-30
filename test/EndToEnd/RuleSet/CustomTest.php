@@ -14,12 +14,15 @@ declare(strict_types=1);
 namespace Ergebnis\Rector\Config\Test\EndToEnd\RuleSet;
 
 use Ergebnis\Rector\Config;
+use Ergebnis\Rector\Config\RuleSet;
+use PHPUnit\Framework;
 
-#[\PHPUnit\Framework\Attributes\CoversNothing]
+
+#[Framework\Attributes\CoversNothing]
 final class CustomTest extends AbstractRuleSetTestCase
 {
-    protected static function createRuleSet(): Config\RuleSet
+    protected static function createRuleSet(): RuleSet
     {
-        return Config\RuleSet\Custom::create();
+        return RuleSet\Custom::create();
     }
 }

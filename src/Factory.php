@@ -46,9 +46,7 @@ final class Factory
             return true === $configuration;
         }));
 
-        $rulesWithConfiguration = \array_filter($rules, static function ($configuration): bool {
-            return \is_array($configuration);
-        });
+        $rulesWithConfiguration = \array_filter($rules, \is_array(...));
 
         /** @var ValueObject\PhpVersion::* $phpVersion */
         $phpVersion = $ruleSet->phpVersion()->toInt();

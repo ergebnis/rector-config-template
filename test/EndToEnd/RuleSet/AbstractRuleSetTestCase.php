@@ -17,6 +17,9 @@ use Ergebnis\Rector\Config\PhpVersion;
 use Ergebnis\Rector\Config\RuleSet;
 use PHPUnit\Framework;
 use Symfony\Component;
+use Symfony\Component\Filesystem;
+use Symfony\Component\Process;
+
 
 abstract class AbstractRuleSetTestCase extends Framework\TestCase
 {
@@ -52,7 +55,7 @@ abstract class AbstractRuleSetTestCase extends Framework\TestCase
             ));
         }
 
-        $process = new Component\Process\Process([
+        $process = new Process\Process([
             \PHP_BINARY,
             '-d',
             'display_errors=stderr',
@@ -119,9 +122,9 @@ abstract class AbstractRuleSetTestCase extends Framework\TestCase
         );
     }
 
-    private static function fileSystem(): Component\Filesystem\Filesystem
+    private static function fileSystem(): Filesystem\Filesystem
     {
-        return new Component\Filesystem\Filesystem();
+        return new Filesystem\Filesystem();
     }
 
     private static function temporaryDirectory(): string

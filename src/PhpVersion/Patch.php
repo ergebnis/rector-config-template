@@ -18,11 +18,8 @@ namespace Ergebnis\Rector\Config\PhpVersion;
  */
 final class Patch
 {
-    private int $value;
-
-    private function __construct(int $value)
+    private function __construct(private readonly int $value)
     {
-        $this->value = $value;
     }
 
     /**
