@@ -25,7 +25,88 @@ composer require --dev ergebnis/rector-config-template
 
 ## Usage
 
-💡 This is a great place for showing a few usage examples!
+### Configuration
+
+Pick one of the rule sets:
+
+- [`Ergebnis\Rector\Config\RuleSet\Custom`](src/RuleSet/Custom.php)
+
+The rule set lists every rule that `rector/rector` provides, except rules for frameworks and libraries other than `phpunit/phpunit`, downgrade rules, and generic rules that only make sense with a project-specific configuration. It disables each of these rules explicitly and does not include any of the sets that `rector/rector` provides.
+
+:exclamation: `rector/rector` does not run without at least one enabled rule. Enable rules in [`src/RuleSet/Custom.php`](src/RuleSet/Custom.php), or with `withRules()` as shown below.
+
+Create a configuration file `rector.php` in the root of your project:
+
+```php
+<?php
+
+declare(strict_types=1);
+
+use Ergebnis\Rector\Config;
+use Rector\CodeQuality;
+
+$ruleSet = Config\RuleSet\Custom::create()->withRules(Config\Rules::fromArray([
+    CodeQuality\Rector\Assign\CombinedAssignRector::class => true,
+]));
+
+return Config\Factory::fromRuleSet($ruleSet)
+    ->withCache(__DIR__ . '/.build/rector/')
+    ->withPaths([
+        __DIR__ . '/src/',
+        __DIR__ . '/test/',
+    ]);
+```
+
+`Config\Factory::fromRuleSet()` returns the `Rector\Configuration\RectorConfigBuilder` of `rector/rector`, so you can continue to configure paths, skips, and sets for frameworks and libraries.
+
+### Git
+
+All configuration examples use the caching feature, and if you want to use it as well, you should add the cache directory to `.gitignore`:
+
+```diff
++ /.build/
+ /vendor/
+```
+
+### Configuring a rule set that overrides rules
+
+Each rule passed to `withRules()` replaces the entry of the rule set as a whole, or is added when the rule set does not list it:
+
+- `false` disables the rule;
+- `true` enables a rule that is not configurable;
+- an array enables a configurable rule with exactly this configuration.
+
+Passing a class that does not exist or is not a rule for `rector/rector`, `true` for a configurable rule, an array for a rule that is not configurable, or any value other than `true`, `false`, or an array throws an `Ergebnis\Rector\Config\Exception\InvalidRuleConfiguration` exception.
+
+### Configuring a rule set that skips rules for paths
+
+:bulb: Optionally skip rules for some paths with `withSkip()`:
+
+```diff
+ <?php
+
+ declare(strict_types=1);
+
+ use Ergebnis\Rector\Config;
+ use Rector\CodeQuality;
+
+ $ruleSet = Config\RuleSet\Custom::create()->withRules(Config\Rules::fromArray([
+     CodeQuality\Rector\Assign\CombinedAssignRector::class => true,
+ ]));
+
+ return Config\Factory::fromRuleSet($ruleSet)
+     ->withCache(__DIR__ . '/.build/rector/')
+     ->withPaths([
+         __DIR__ . '/src/',
+         __DIR__ . '/test/',
+-    ]);
++    ])
++    ->withSkip([
++        CodeQuality\Rector\Assign\CombinedAssignRector::class => [
++            __DIR__ . '/test/',
++        ],
++    ]);
+```
 
 ## Changelog
 
