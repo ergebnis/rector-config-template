@@ -13,16 +13,14 @@ declare(strict_types=1);
 
 namespace Ergebnis\Rector\Config\Test\Unit;
 
-use Ergebnis\Rector\Config;
-use Ergebnis\Rector\Config\Test;
-use Ergebnis\Rector\Config\Rules;
-use Ergebnis\Rector\Config\PhpVersion;
 use Ergebnis\Rector\Config\Exception;
+use Ergebnis\Rector\Config\PhpVersion;
+use Ergebnis\Rector\Config\Rules;
 use Ergebnis\Rector\Config\RuleSet;
-use Rector;
-use Rector\Visibility;
-use Rector\TypeDeclaration;
+use Ergebnis\Rector\Config\Test;
 use PHPUnit\Framework;
+use Rector\TypeDeclaration;
+use Rector\Visibility;
 
 #[Framework\Attributes\CoversClass(RuleSet::class)]
 #[Framework\Attributes\UsesClass(Exception\InvalidRuleConfiguration::class)]

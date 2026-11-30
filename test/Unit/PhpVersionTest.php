@@ -13,10 +13,8 @@ declare(strict_types=1);
 
 namespace Ergebnis\Rector\Config\Test\Unit;
 
-use Ergebnis\DataProvider;
-use Ergebnis\Rector\Config;
-use Ergebnis\Rector\Config\Test;
 use Ergebnis\Rector\Config\PhpVersion;
+use Ergebnis\Rector\Config\Test;
 use PHPUnit\Framework;
 
 /**

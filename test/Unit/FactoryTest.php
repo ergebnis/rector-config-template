@@ -13,17 +13,15 @@ declare(strict_types=1);
 
 namespace Ergebnis\Rector\Config\Test\Unit;
 
-use Ergebnis\Rector\Config;
-use Ergebnis\Rector\Config\RuleSet;
-use Ergebnis\Rector\Config\Rules;
-use Ergebnis\Rector\Config\PhpVersion;
 use Ergebnis\Rector\Config\Factory;
-use Rector;
-use Rector\Visibility;
-use Rector\TypeDeclaration;
+use Ergebnis\Rector\Config\PhpVersion;
+use Ergebnis\Rector\Config\Rules;
+use Ergebnis\Rector\Config\RuleSet;
 use PHPUnit\Framework;
 use Rector\Config;
 use Rector\Configuration;
+use Rector\TypeDeclaration;
+use Rector\Visibility;
 
 #[Framework\Attributes\CoversClass(Factory::class)]
 #[Framework\Attributes\UsesClass(PhpVersion::class)]

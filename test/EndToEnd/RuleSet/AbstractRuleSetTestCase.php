@@ -16,10 +16,8 @@ namespace Ergebnis\Rector\Config\Test\EndToEnd\RuleSet;
 use Ergebnis\Rector\Config\PhpVersion;
 use Ergebnis\Rector\Config\RuleSet;
 use PHPUnit\Framework;
-use Symfony\Component;
 use Symfony\Component\Filesystem;
 use Symfony\Component\Process;
-
 
 abstract class AbstractRuleSetTestCase extends Framework\TestCase
 {

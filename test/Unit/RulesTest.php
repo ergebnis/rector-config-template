@@ -13,12 +13,10 @@ declare(strict_types=1);
 
 namespace Ergebnis\Rector\Config\Test\Unit;
 
-use Ergebnis\Rector\Config;
 use Ergebnis\Rector\Config\Rules;
-use Rector;
-use Rector\Visibility;
-use Rector\TypeDeclaration;
 use PHPUnit\Framework;
+use Rector\TypeDeclaration;
+use Rector\Visibility;
 
 #[Framework\Attributes\CoversClass(Rules::class)]
 final class RulesTest extends Framework\TestCase

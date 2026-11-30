@@ -13,9 +13,8 @@ declare(strict_types=1);
 
 namespace Ergebnis\Rector\Config\Test\Unit\RuleSet;
 
-use Ergebnis\Rector\Config;
-use Ergebnis\Rector\Config\Rules;
 use Ergebnis\Rector\Config\PhpVersion;
+use Ergebnis\Rector\Config\Rules;
 use Ergebnis\Rector\Config\RuleSet;
 use Ergebnis\Rector\Config\Test;
 use PHPUnit\Framework;

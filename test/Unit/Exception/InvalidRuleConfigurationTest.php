@@ -13,12 +13,10 @@ declare(strict_types=1);
 
 namespace Ergebnis\Rector\Config\Test\Unit\Exception;
 
-use Ergebnis\Rector\Config;
 use Ergebnis\Rector\Config\Exception;
-use Rector;
+use PHPUnit\Framework;
 use Rector\TypeDeclaration;
 use Rector\Visibility;
-use PHPUnit\Framework;
 
 #[Framework\Attributes\CoversClass(Exception\InvalidRuleConfiguration::class)]
 final class InvalidRuleConfigurationTest extends Framework\TestCase

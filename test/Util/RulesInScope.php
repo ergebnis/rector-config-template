@@ -154,7 +154,6 @@ final class RulesInScope
         }));
     }
 
-
     private static function isInScope(string $className): bool
     {
         foreach (self::EXCLUDED_NAMESPACE_PREFIXES as $excludedNamespacePrefix) {
@@ -183,6 +182,6 @@ final class RulesInScope
 
         $docComment = $reflectionClass->getDocComment();
 
-        return !\is_string($docComment) || !str_contains($docComment, '@deprecated');
+        return !\is_string($docComment) || !\str_contains($docComment, '@deprecated');
     }
 }

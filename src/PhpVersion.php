@@ -18,14 +18,17 @@ namespace Ergebnis\Rector\Config;
  */
 final class PhpVersion
 {
-    private function __construct(private readonly PhpVersion\Major $major, private readonly PhpVersion\Minor $minor, private readonly PhpVersion\Patch $patch)
-    {
+    private function __construct(
+        private readonly PhpVersion\Major $major,
+        private readonly PhpVersion\Minor $minor,
+        private readonly PhpVersion\Patch $patch,
+    ) {
     }
 
     public static function create(
         PhpVersion\Major $major,
         PhpVersion\Minor $minor,
-        PhpVersion\Patch $patch
+        PhpVersion\Patch $patch,
     ): self {
         return new self(
             $major,
