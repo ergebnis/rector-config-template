@@ -22,6 +22,7 @@ use Rector\CodingStyle;
 use Rector\DeadCode;
 use Rector\EarlyReturn;
 use Rector\Instanceof_;
+use Rector\Pest;
 use Rector\Php52;
 use Rector\Php53;
 use Rector\Php54;
@@ -344,6 +345,11 @@ final class CustomTest extends AbstractRuleSetTestCase
             PHPUnit\PHPUnit90\Rector\MethodCall\ExplicitPhpErrorApiRector::class => false,
             PHPUnit\PHPUnit90\Rector\MethodCall\ReplaceAtMethodWithDesiredMatcherRector::class => false,
             PHPUnit\PHPUnit90\Rector\MethodCall\SpecificAssertContainsWithoutIdentityRector::class => false,
+            Pest\Pest30\Rector\Expression\UsesCompactToPrinterCompactRector::class => false,
+            Pest\Pest30\Rector\MethodCall\ExpectObjectToHaveMethodToClassRector::class => false,
+            Pest\Pest30\Rector\MethodCall\TapToDeferRector::class => false,
+            Pest\Pest30\Rector\MethodCall\ThemeToPrinterRector::class => false,
+            Pest\Pest40\Rector\MethodCall\RemoveCoversNothingRector::class => false,
             Php52\Rector\Property\VarToPublicPropertyRector::class => false,
             Php52\Rector\Switch_\ContinueToBreakInSwitchRector::class => false,
             Php53\Rector\FuncCall\DirNameFileConstantToDirConstantRector::class => false,
