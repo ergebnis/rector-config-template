@@ -5,6 +5,7 @@ version: 2
 updates:
   - allow:
       - dependency-type: "development"
+      - dependency-name: "rector/rector"
     commit-message:
       include: "scope"
       prefix: "composer"
