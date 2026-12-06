@@ -21,6 +21,7 @@ use Rector\CodingStyle;
 use Rector\DeadCode;
 use Rector\EarlyReturn;
 use Rector\Instanceof_;
+use Rector\Pest;
 use Rector\Php52;
 use Rector\Php53;
 use Rector\Php54;
@@ -240,7 +241,6 @@ final class Custom
                 PHPUnit\CodeQuality\Rector\ClassMethod\BareCreateMockAssignToDirectUseRector::class => false,
                 PHPUnit\CodeQuality\Rector\ClassMethod\ChangeMockObjectReturnUnionToIntersectionRector::class => false,
                 PHPUnit\CodeQuality\Rector\ClassMethod\DataProviderArrayItemsNewLinedRector::class => false,
-                PHPUnit\CodeQuality\Rector\ClassMethod\EntityDocumentCreateMockToDirectNewRector::class => false,
                 PHPUnit\CodeQuality\Rector\ClassMethod\NoSetupWithParentCallOverrideRector::class => false,
                 PHPUnit\CodeQuality\Rector\ClassMethod\RemoveEmptyTestMethodRector::class => false,
                 PHPUnit\CodeQuality\Rector\ClassMethod\RemoveStandaloneCreateMockRector::class => false,
@@ -334,6 +334,11 @@ final class Custom
                 PHPUnit\PHPUnit90\Rector\MethodCall\ExplicitPhpErrorApiRector::class => false,
                 PHPUnit\PHPUnit90\Rector\MethodCall\ReplaceAtMethodWithDesiredMatcherRector::class => false,
                 PHPUnit\PHPUnit90\Rector\MethodCall\SpecificAssertContainsWithoutIdentityRector::class => false,
+                Pest\Pest30\Rector\Expression\UsesCompactToPrinterCompactRector::class => false,
+                Pest\Pest30\Rector\MethodCall\ExpectObjectToHaveMethodToClassRector::class => false,
+                Pest\Pest30\Rector\MethodCall\TapToDeferRector::class => false,
+                Pest\Pest30\Rector\MethodCall\ThemeToPrinterRector::class => false,
+                Pest\Pest40\Rector\MethodCall\RemoveCoversNothingRector::class => false,
                 Php52\Rector\Property\VarToPublicPropertyRector::class => false,
                 Php52\Rector\Switch_\ContinueToBreakInSwitchRector::class => false,
                 Php53\Rector\FuncCall\DirNameFileConstantToDirConstantRector::class => false,
