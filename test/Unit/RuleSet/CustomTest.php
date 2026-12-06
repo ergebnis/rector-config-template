@@ -251,7 +251,6 @@ final class CustomTest extends AbstractRuleSetTestCase
             PHPUnit\CodeQuality\Rector\ClassMethod\BareCreateMockAssignToDirectUseRector::class => false,
             PHPUnit\CodeQuality\Rector\ClassMethod\ChangeMockObjectReturnUnionToIntersectionRector::class => false,
             PHPUnit\CodeQuality\Rector\ClassMethod\DataProviderArrayItemsNewLinedRector::class => false,
-            PHPUnit\CodeQuality\Rector\ClassMethod\EntityDocumentCreateMockToDirectNewRector::class => false,
             PHPUnit\CodeQuality\Rector\ClassMethod\NoSetupWithParentCallOverrideRector::class => false,
             PHPUnit\CodeQuality\Rector\ClassMethod\RemoveEmptyTestMethodRector::class => false,
             PHPUnit\CodeQuality\Rector\ClassMethod\RemoveStandaloneCreateMockRector::class => false,
