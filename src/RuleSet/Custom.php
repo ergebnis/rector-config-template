@@ -14,8 +14,8 @@ declare(strict_types=1);
 namespace Ergebnis\Rector\Config\RuleSet;
 
 use Ergebnis\Rector\Config\PhpVersion;
-use Ergebnis\Rector\Config\RuleSet;
 use Ergebnis\Rector\Config\Rules;
+use Ergebnis\Rector\Config\RuleSet;
 use Rector\CodeQuality;
 use Rector\CodingStyle;
 use Rector\DeadCode;
