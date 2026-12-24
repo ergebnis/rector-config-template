@@ -13,9 +13,9 @@ declare(strict_types=1);
 
 namespace Ergebnis\Rector\Config\RuleSet;
 
-use Ergebnis\Rector\Config;
 use Ergebnis\Rector\Config\PhpVersion;
 use Ergebnis\Rector\Config\Rules;
+use Ergebnis\Rector\Config\RuleSet;
 use Rector\CodeQuality;
 use Rector\CodingStyle;
 use Rector\DeadCode;
@@ -50,7 +50,7 @@ use Rector\Visibility;
  */
 final class Custom
 {
-    public static function create(): Config\RuleSet
+    public static function create(): RuleSet
     {
         $phpVersion = PhpVersion::create(
             PhpVersion\Major::fromInt(8),
@@ -58,7 +58,7 @@ final class Custom
             PhpVersion\Patch::fromInt(0),
         );
 
-        return Config\RuleSet::create(
+        return RuleSet::create(
             $phpVersion,
             Rules::fromArray([
                 CodeQuality\Rector\AssignOp\NewArrayItemConcatAssignToAssignRector::class => false,
