@@ -18,7 +18,7 @@
   },
   "require": {
     "php": "~8.1.0 || ~8.2.0 || ~8.3.0 || ~8.4.0 || ~8.5.0 || ~8.6.0 || ~8.7.0",
-    "rector/rector": "~2.9.4"
+    "rector/rector": "~2.9.7"
   },
   "require-dev": {
     "ergebnis/composer-normalize": "^2.59.0",
@@ -57,6 +57,9 @@
       "phpstan/extension-installer": true
     },
     "audit": {
+      "ignore": {
+        "GHSA-3xg7-cw94-2qmp": "This package needs to support PHP 8.1, where infection/infection requires versions of colinodell/json5 affected by this vulnerability."
+      },
       "abandoned": "report"
     },
     "platform": {
