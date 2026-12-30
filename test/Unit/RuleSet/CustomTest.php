@@ -17,6 +17,7 @@ use Ergebnis\Rector\Config\PhpVersion;
 use Ergebnis\Rector\Config\Rules;
 use Ergebnis\Rector\Config\RuleSet;
 use PHPUnit\Framework;
+use Rector\Codeception;
 use Rector\CodeQuality;
 use Rector\CodingStyle;
 use Rector\DeadCode;
@@ -90,6 +91,7 @@ final class CustomTest extends AbstractRuleSetTestCase
             CodeQuality\Rector\ClassMethod\ExplicitReturnNullRector::class => false,
             CodeQuality\Rector\ClassMethod\InlineArrayReturnAssignRector::class => false,
             CodeQuality\Rector\ClassMethod\OptionalParametersAfterRequiredRector::class => false,
+            CodeQuality\Rector\ClassMethod\RemoveReturnFromMagicSetRector::class => false,
             CodeQuality\Rector\Class_\ConvertStaticToSelfRector::class => false,
             CodeQuality\Rector\Class_\InlineConstructorDefaultToPropertyRector::class => false,
             CodeQuality\Rector\Class_\RemoveReadonlyPropertyVisibilityOnReadonlyClassRector::class => false,
@@ -100,6 +102,7 @@ final class CustomTest extends AbstractRuleSetTestCase
             CodeQuality\Rector\Expression\InlineIfToExplicitIfRector::class => false,
             CodeQuality\Rector\Foreach_\ForeachToInArrayRector::class => false,
             CodeQuality\Rector\Foreach_\SimplifyForeachToCoalescingRector::class => false,
+            CodeQuality\Rector\FuncCall\ArrayFilterPregMatchToBoolRector::class => false,
             CodeQuality\Rector\FuncCall\ArrayMergeOfNonArraysToSimpleArrayRector::class => false,
             CodeQuality\Rector\FuncCall\ChangeArrayPushToArrayAssignRector::class => false,
             CodeQuality\Rector\FuncCall\CompactToVariablesRector::class => false,
@@ -132,6 +135,7 @@ final class CustomTest extends AbstractRuleSetTestCase
             CodeQuality\Rector\NotEqual\CommonNotEqualRector::class => false,
             CodeQuality\Rector\NullsafeMethodCall\CleanupUnneededNullsafeOperatorRector::class => false,
             CodeQuality\Rector\Property\FixClassCaseSensitivityVarDocblockRector::class => false,
+            CodeQuality\Rector\StmtsAwareInterface\MergeAssignAndCoalesceAssignRector::class => false,
             CodeQuality\Rector\Switch_\SingularSwitchToIfRector::class => false,
             CodeQuality\Rector\Ternary\ArrayKeyExistsTernaryThenValueToCoalescingRector::class => false,
             CodeQuality\Rector\Ternary\NumberCompareToMaxFuncCallRector::class => false,
@@ -139,6 +143,7 @@ final class CustomTest extends AbstractRuleSetTestCase
             CodeQuality\Rector\Ternary\TernaryEmptyArrayArrayDimFetchToCoalesceRector::class => false,
             CodeQuality\Rector\Ternary\TernaryImplodeToImplodeRector::class => false,
             CodeQuality\Rector\Ternary\UnnecessaryTernaryExpressionRector::class => false,
+            Codeception\Rector\ClassMethod\DataProviderAnnotationToCodeceptionAttributeRector::class => false,
             CodingStyle\Rector\ArrowFunction\ArrowFunctionDelegatingCallToFirstClassCallableRector::class => false,
             CodingStyle\Rector\Assign\SplitDoubleAssignRector::class => false,
             CodingStyle\Rector\ClassConst\RemoveFinalFromConstRector::class => false,
@@ -181,7 +186,6 @@ final class CustomTest extends AbstractRuleSetTestCase
             DeadCode\Rector\ClassMethod\RemoveUnusedPrivateMethodParameterRector::class => false,
             DeadCode\Rector\ClassMethod\RemoveUnusedPrivateMethodRector::class => false,
             DeadCode\Rector\ClassMethod\RemoveUnusedPromotedPropertyRector::class => false,
-            DeadCode\Rector\ClassMethod\RemoveUnusedPublicMethodParameterRector::class => false,
             DeadCode\Rector\ClassMethod\RemoveUselessAssignFromPropertyPromotionRector::class => false,
             DeadCode\Rector\ClassMethod\RemoveUselessParamTagRector::class => false,
             DeadCode\Rector\ClassMethod\RemoveUselessReturnExprInConstructRector::class => false,
@@ -233,7 +237,6 @@ final class CustomTest extends AbstractRuleSetTestCase
             EarlyReturn\Rector\Return_\PreparedValueToEarlyReturnRector::class => false,
             Instanceof_\Rector\Ternary\FlipNegatedTernaryInstanceofRector::class => false,
             PHPUnit\AnnotationsToAttributes\Rector\ClassMethod\DataProviderAnnotationToAttributeRector::class => false,
-            PHPUnit\AnnotationsToAttributes\Rector\ClassMethod\DataProviderAnnotationToCodeceptionAttributeRector::class => false,
             PHPUnit\AnnotationsToAttributes\Rector\ClassMethod\DependsAnnotationWithValueToAttributeRector::class => false,
             PHPUnit\AnnotationsToAttributes\Rector\ClassMethod\TestWithAnnotationToAttributeRector::class => false,
             PHPUnit\AnnotationsToAttributes\Rector\Class_\AnnotationWithValueToAttributeRector::class => false,
@@ -297,7 +300,6 @@ final class CustomTest extends AbstractRuleSetTestCase
             PHPUnit\CodeQuality\Rector\MethodCall\ScalarArgumentToExpectedParamTypeRector::class => false,
             PHPUnit\CodeQuality\Rector\MethodCall\SimplerWithIsInstanceOfRector::class => false,
             PHPUnit\CodeQuality\Rector\MethodCall\SingleWithConsecutiveToWithRector::class => false,
-            PHPUnit\CodeQuality\Rector\MethodCall\StringCastAssertStringContainsStringRector::class => false,
             PHPUnit\CodeQuality\Rector\MethodCall\UseSpecificWillMethodRector::class => false,
             PHPUnit\CodeQuality\Rector\MethodCall\UseSpecificWithMethodRector::class => false,
             PHPUnit\CodeQuality\Rector\MethodCall\WillReturnCallbackFallbackToReturnFalseRector::class => false,
@@ -340,6 +342,10 @@ final class CustomTest extends AbstractRuleSetTestCase
             PHPUnit\PHPUnit90\Rector\MethodCall\ExplicitPhpErrorApiRector::class => false,
             PHPUnit\PHPUnit90\Rector\MethodCall\ReplaceAtMethodWithDesiredMatcherRector::class => false,
             PHPUnit\PHPUnit90\Rector\MethodCall\SpecificAssertContainsWithoutIdentityRector::class => false,
+            Pest\CodeQuality\Rector\Expression\ExpectCountToHaveCountRector::class => false,
+            Pest\CodeQuality\Rector\Expression\ExpectIdenticalToToBeRector::class => false,
+            Pest\CodeQuality\Rector\MethodCall\ToBeToSpecificMatcherRector::class => false,
+            Pest\CodeQuality\Rector\MethodCall\ToEqualToToBeRector::class => false,
             Pest\Pest30\Rector\Expression\UsesCompactToPrinterCompactRector::class => false,
             Pest\Pest30\Rector\MethodCall\ExpectObjectToHaveMethodToClassRector::class => false,
             Pest\Pest30\Rector\MethodCall\TapToDeferRector::class => false,
@@ -494,6 +500,8 @@ final class CustomTest extends AbstractRuleSetTestCase
             TypeDeclarationDocblocks\Rector\Property\MergePhpstanDocTagIntoNativeRector::class => false,
             TypeDeclaration\Rector\ArrowFunction\AddArrowFunctionReturnTypeRector::class => false,
             TypeDeclaration\Rector\ClassLike\AddVoidReturnTypeWhereNoReturnRector::class => false,
+            TypeDeclaration\Rector\ClassLike\OwnClassNameToSelfRector::class => false,
+            TypeDeclaration\Rector\ClassLike\OwnClassTypeToSelfRector::class => false,
             TypeDeclaration\Rector\ClassMethod\AddMethodCallBasedStrictParamTypeRector::class => false,
             TypeDeclaration\Rector\ClassMethod\AddParamArrayDocblockBasedOnCallableNativeFuncCallRector::class => false,
             TypeDeclaration\Rector\ClassMethod\AddParamFromDimFetchKeyUseRector::class => false,
@@ -515,6 +523,7 @@ final class CustomTest extends AbstractRuleSetTestCase
             TypeDeclaration\Rector\ClassMethod\PrivateMethodReturnTypeFromStrictNewArrayRector::class => false,
             TypeDeclaration\Rector\ClassMethod\ReturnNeverTypeRector::class => false,
             TypeDeclaration\Rector\ClassMethod\ReturnNullableTypeRector::class => false,
+            TypeDeclaration\Rector\ClassMethod\ReturnStaticDocblockToNativeStaticRector::class => false,
             TypeDeclaration\Rector\ClassMethod\ReturnTypeFromGetRepositoryDocblockRector::class => false,
             TypeDeclaration\Rector\ClassMethod\ReturnTypeFromReturnCastRector::class => false,
             TypeDeclaration\Rector\ClassMethod\ReturnTypeFromReturnDirectArrayRector::class => false,
