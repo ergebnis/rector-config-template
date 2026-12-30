@@ -33,7 +33,7 @@ Pick one of the rule sets:
 
 The rule set lists every rule that `rector/rector` provides, except rules for frameworks and libraries other than `phpunit/phpunit`, downgrade rules, and generic rules that only make sense with a project-specific configuration. It disables each of these rules explicitly and does not include any of the sets that `rector/rector` provides.
 
-:exclamation: `rector/rector` does not run without at least one enabled rule. Enable rules in [`src/RuleSet/Custom.php`](src/RuleSet/Custom.php), or with `withRules()` as shown below.
+❗ `rector/rector` does not run without at least one enabled rule. Enable rules in [`src/RuleSet/Custom.php`](src/RuleSet/Custom.php), or with `withRules()` as shown below.
 
 Create a configuration file `rector.php` in the root of your project:
 
@@ -80,7 +80,7 @@ Passing a class that does not exist or is not a rule for `rector/rector`, `true`
 
 ### Configuring a rule set that skips rules for paths
 
-:bulb: Optionally skip rules for some paths with `withSkip()`:
+💡 Optionally skip rules for some paths with `withSkip()`:
 
 ```diff
  <?php
