@@ -25,7 +25,7 @@ final class RulesInScope
     /**
      * @var list<string>
      */
-    private const EXCLUDED_NAMESPACE_PREFIXES = [
+    private const array EXCLUDED_NAMESPACE_PREFIXES = [
         'Rector\\Arguments\\',
         'Rector\\Carbon\\',
         'Rector\\Doctrine\\',

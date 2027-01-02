@@ -26,7 +26,7 @@ abstract class AbstractRuleSetTestCase extends Framework\TestCase
      *
      * @var array<int, string>
      */
-    private const PHPUNIT_VERSIONS = [
+    private const array PHPUNIT_VERSIONS = [
         50300 => '4.8',
         50400 => '4.8',
         50500 => '4.8',
