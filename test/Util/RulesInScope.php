@@ -113,7 +113,7 @@ final class RulesInScope
     public static function hasMinimumPhpUnitVersion(string $className): bool
     {
         return 1 === \preg_match('/^Rector\\\\PHPUnit\\\\PHPUnit\\d+0\\\\/', $className)
-            || 0 === \mb_strpos($className, 'Rector\\PHPUnit\\AnnotationsToAttributes\\');
+            || \str_starts_with($className, 'Rector\\PHPUnit\\AnnotationsToAttributes\\');
     }
 
     /**
@@ -149,7 +149,7 @@ final class RulesInScope
         $classMap = require __DIR__ . '/../../vendor/rector/rector/vendor/composer/autoload_classmap.php';
 
         return \array_values(\array_filter(\array_keys($classMap), static function (string $className): bool {
-            return 0 === \mb_strpos($className, 'Rector\\')
+            return \str_starts_with($className, 'Rector\\')
                 && 'Rector' === \mb_substr($className, -6);
         }));
     }
@@ -157,7 +157,7 @@ final class RulesInScope
     private static function isInScope(string $className): bool
     {
         foreach (self::EXCLUDED_NAMESPACE_PREFIXES as $excludedNamespacePrefix) {
-            if (0 === \mb_strpos($className, $excludedNamespacePrefix)) {
+            if (\str_starts_with($className, $excludedNamespacePrefix)) {
                 return false;
             }
         }
