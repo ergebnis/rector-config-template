@@ -18,11 +18,11 @@ use Rector\Contract;
 /**
  * @no-named-arguments
  */
-final class RuleSet
+final readonly class RuleSet
 {
     private function __construct(
-        private readonly PhpVersion $phpVersion,
-        private readonly Rules $rules,
+        private PhpVersion $phpVersion,
+        private Rules $rules,
     ) {
     }
 
