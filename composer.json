@@ -17,7 +17,7 @@
     "security": "https://github.com/ergebnis/rector-config-template/blob/main/.github/SECURITY.md"
   },
   "require": {
-    "php": "~8.2.0 || ~8.3.0 || ~8.4.0 || ~8.5.0 || ~8.6.0 || ~8.7.0",
+    "php": "~8.3.0 || ~8.4.0 || ~8.5.0 || ~8.6.0 || ~8.7.0",
     "rector/rector": "~2.9.8"
   },
   "require-dev": {
@@ -62,7 +62,7 @@
       "abandoned": "report"
     },
     "platform": {
-      "php": "8.2.37"
+      "php": "8.3.38"
     },
     "preferred-install": "dist",
     "sort-packages": true
