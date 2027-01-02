@@ -18,12 +18,12 @@ use Rector\Contract;
 /**
  * @no-named-arguments
  */
-final class Rules
+final readonly class Rules
 {
     /**
      * @param array<class-string<Contract\Rector\RectorInterface>, array<array-key, mixed>|bool> $value
      */
-    private function __construct(private readonly array $value)
+    private function __construct(private array $value)
     {
     }
 

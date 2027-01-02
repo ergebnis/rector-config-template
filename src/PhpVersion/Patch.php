@@ -16,9 +16,9 @@ namespace Ergebnis\Rector\Config\PhpVersion;
 /**
  * @no-named-arguments
  */
-final class Patch
+final readonly class Patch
 {
-    private function __construct(private readonly int $value)
+    private function __construct(private int $value)
     {
     }
 

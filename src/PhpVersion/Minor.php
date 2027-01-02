@@ -16,9 +16,9 @@ namespace Ergebnis\Rector\Config\PhpVersion;
 /**
  * @no-named-arguments
  */
-final class Minor
+final readonly class Minor
 {
-    private function __construct(private readonly int $value)
+    private function __construct(private int $value)
     {
     }
 
